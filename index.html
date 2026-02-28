@@ -1,0 +1,2692 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORMA — Boxy Essentials</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #faf9f7;
+            --white: #ffffff;
+            --black: #1a1a1a;
+            --mid: #6b6b6b;
+            --light: #e8e5e0;
+            --soft: #f0ede8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--black);
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* ══ PAGE SWITCHING ══ */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ══ HEADER ══ */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            background: rgba(250, 249, 247, 0.97);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--light);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.15em;
+            color: var(--black);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-weight: 400;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .main-nav a,
+        .main-nav button.nav-link {
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--mid);
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: color 0.2s;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Jost', sans-serif;
+            padding: 0;
+        }
+
+        .main-nav a:hover,
+        .main-nav button.nav-link:hover,
+        .main-nav a.active,
+        .main-nav button.nav-link.active {
+            color: var(--black);
+        }
+
+        .cart-btn {
+            margin-left: 2rem;
+            background: var(--black);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 0.55rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.2s;
+            position: relative;
+        }
+
+        .cart-btn:hover {
+            background: #333;
+        }
+
+        .cart-count {
+            background: #c0392b;
+            color: #fff;
+            font-size: 0.6rem;
+            font-weight: 600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -6px;
+            right: -6px;
+        }
+
+        /* ══ SHARED ELEMENTS ══ */
+        .section-label {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: var(--mid);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+        }
+
+        .btn-dark {
+            display: inline-block;
+            background: var(--black);
+            color: #fff;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 0.95rem 2.2rem;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-dark:hover {
+            background: #333;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            border: 1px solid var(--black);
+            color: var(--black);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 0.95rem 2.2rem;
+            cursor: pointer;
+            background: transparent;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: var(--black);
+            color: #fff;
+        }
+
+        .btn-messenger {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: #1877F2;
+            color: #fff;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 0.95rem 2rem;
+            margin-top: 1.5rem;
+            transition: background 0.2s;
+        }
+
+        .btn-messenger:hover {
+            background: #1464d8;
+        }
+
+        section {
+            padding: 5.5rem 5%;
+        }
+
+        /* ══ TOAST ══ */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--black);
+            color: #fff;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            padding: 0.9rem 2rem;
+            z-index: 600;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s;
+            opacity: 0;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* ══ CART DRAWER ══ */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 300;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 420px;
+            max-width: 100%;
+            background: var(--bg);
+            z-index: 400;
+            padding: 2rem;
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .drawer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 400;
+        }
+
+        .drawer-close {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--mid);
+            padding: 0.2rem;
+            line-height: 1;
+        }
+
+        .drawer-close:hover {
+            color: var(--black);
+        }
+
+        .drawer-items {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .drawer-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--light);
+        }
+
+        .di-swatch {
+            width: 44px;
+            height: 44px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 0, 0, 0.07);
+            flex-shrink: 0;
+        }
+
+        .di-info {
+            flex: 1;
+        }
+
+        .di-name {
+            font-size: 0.88rem;
+            font-weight: 400;
+            margin-bottom: 0.2rem;
+        }
+
+        .di-sub {
+            font-size: 0.75rem;
+            color: var(--mid);
+        }
+
+        .di-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.4rem;
+        }
+
+        .di-price {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .di-rm {
+            background: none;
+            border: none;
+            font-size: 0.7rem;
+            color: var(--mid);
+            cursor: pointer;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .di-rm:hover {
+            color: #c0392b;
+        }
+
+        .drawer-footer {
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--light);
+            margin-top: 1.5rem;
+        }
+
+        .drawer-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+        }
+
+        .drawer-checkout {
+            width: 100%;
+            padding: 1rem;
+            background: #1877F2;
+            color: #fff;
+            border: none;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            transition: background 0.2s;
+        }
+
+        .drawer-checkout:hover {
+            background: #1464d8;
+        }
+
+        .drawer-empty {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--mid);
+            font-size: 0.9rem;
+        }
+
+        /* ══════════════════════════════════
+   PAGE 1 — SHOP / LANDING
+══════════════════════════════════ */
+
+        /* Hero */
+        .hero {
+            padding-top: 72px;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .hero-text {
+            padding: 5rem 5% 5rem 6%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .eyebrow {
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--mid);
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 5vw, 4.5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-text .desc {
+            font-size: 0.95rem;
+            color: var(--mid);
+            max-width: 360px;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-price {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .hero-price span {
+            font-size: 0.78rem;
+            color: var(--mid);
+            font-weight: 300;
+            margin-left: 0.5rem;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Slideshow */
+        .hero-visual {
+            background: var(--soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            min-height: 100%;
+        }
+
+        .shirt-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+
+        .shirt-slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.8rem;
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .shirt-slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: all;
+        }
+
+        .shirt-slide.exit {
+            opacity: 0;
+            transform: translateX(-60px);
+        }
+
+        .slide-shirt svg {
+            filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.10));
+        }
+
+        .shirt-slide.active .slide-shirt svg {
+            animation: shirtFloat 3.5s ease-in-out infinite;
+        }
+
+        @keyframes shirtFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .slide-info {
+            text-align: center;
+        }
+
+        .slide-color-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--black);
+            letter-spacing: 0.06em;
+            margin-bottom: 0.3rem;
+        }
+
+        .slide-color-sub {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--mid);
+        }
+
+        .slide-dots {
+            display: flex;
+            gap: 0.6rem;
+            padding: 2rem 0 2.5rem;
+            z-index: 2;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(26, 26, 26, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            padding: 0;
+        }
+
+        .dot.active {
+            background: var(--black);
+            transform: scale(1.3);
+        }
+
+        .slide-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--light);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 3;
+            font-size: 0.9rem;
+            color: var(--black);
+            transition: background 0.2s, transform 0.2s;
+            backdrop-filter: blur(4px);
+        }
+
+        .slide-arrow:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .slide-arrow.prev {
+            left: 1.2rem;
+        }
+
+        .slide-arrow.next {
+            right: 1.2rem;
+        }
+
+        /* Order */
+        .order-section {
+            background: var(--white);
+            border-top: 1px solid var(--light);
+            border-bottom: 1px solid var(--light);
+        }
+
+        .order-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .form-group {
+            margin-bottom: 1.4rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--mid);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--light);
+            background: var(--bg);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--black);
+            outline: none;
+            transition: border-color 0.2s;
+            appearance: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--black);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .color-picker-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .color-opt {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .color-opt:hover {
+            transform: scale(1.1);
+        }
+
+        .color-opt.selected {
+            border-color: var(--black);
+            box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--black);
+        }
+
+        .color-opt[title]:hover::after {
+            content: attr(title);
+            position: absolute;
+            bottom: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.6rem;
+            white-space: nowrap;
+            background: var(--black);
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .size-picker {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .size-opt {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--light);
+            background: var(--bg);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.05em;
+        }
+
+        .size-opt:hover {
+            border-color: var(--black);
+        }
+
+        .size-opt.selected {
+            background: var(--black);
+            color: #fff;
+            border-color: var(--black);
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--light);
+            width: fit-content;
+        }
+
+        .qty-btn {
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: transparent;
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-family: 'Jost', sans-serif;
+            transition: background 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: var(--light);
+        }
+
+        .qty-val {
+            width: 44px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 400;
+            line-height: 36px;
+        }
+
+        .err-msg {
+            font-size: 0.78rem;
+            color: #c0392b;
+            margin-top: 0.4rem;
+            display: none;
+        }
+
+        .err-msg.show {
+            display: block;
+        }
+
+        .summary-box {
+            background: var(--bg);
+            border: 1px solid var(--light);
+            padding: 2rem;
+        }
+
+        .summary-title {
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            min-height: 80px;
+        }
+
+        .cart-empty {
+            font-size: 0.85rem;
+            color: var(--mid);
+            text-align: center;
+            padding: 1.5rem 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--light);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .ci-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .ci-swatch {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            flex-shrink: 0;
+        }
+
+        .ci-text {
+            font-size: 0.82rem;
+        }
+
+        .ci-sub {
+            font-size: 0.7rem;
+            color: var(--mid);
+        }
+
+        .ci-right {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .ci-price {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .ci-remove {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--mid);
+            font-size: 1rem;
+            line-height: 1;
+            padding: 0 0.2rem;
+            transition: color 0.2s;
+        }
+
+        .ci-remove:hover {
+            color: #c0392b;
+        }
+
+        .summary-divider {
+            border: none;
+            border-top: 1px solid var(--light);
+            margin: 1rem 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .summary-row.total {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .summary-row .note {
+            font-size: 0.72rem;
+            color: var(--mid);
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            margin-top: 1.2rem;
+            padding: 1rem;
+            background: var(--black);
+            color: #fff;
+            border: none;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #333;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 0.8rem;
+            padding: 1rem;
+            background: #1877F2;
+            color: #fff;
+            border: none;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+        .checkout-btn:hover {
+            background: #1464d8;
+        }
+
+        /* Colors */
+        .colors-section {
+            background: var(--white);
+            border-top: 1px solid var(--light);
+            border-bottom: 1px solid var(--light);
+        }
+
+        .colors-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .swatch-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.2rem;
+        }
+
+        .swatch-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .swatch-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s;
+            cursor: default;
+        }
+
+        .swatch-circle:hover {
+            transform: scale(1.08);
+        }
+
+        .swatch-name {
+            font-size: 0.62rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--mid);
+            text-align: center;
+        }
+
+        /* Sizing */
+        .sizing-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .sizing-note {
+            font-size: 0.88rem;
+            color: var(--mid);
+            line-height: 1.8;
+            max-width: 280px;
+            margin-top: 1rem;
+        }
+
+        .size-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .size-table th {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--mid);
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--light);
+        }
+
+        .size-table td {
+            font-size: 0.88rem;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--light);
+        }
+
+        .size-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .size-table tr:hover td {
+            background: var(--bg);
+        }
+
+        /* How to order */
+        .how-section {
+            background: var(--white);
+            border-top: 1px solid var(--light);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 1.5rem;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--light);
+        }
+
+        .step-num {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            border: 1px solid var(--light);
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--black);
+            margin-bottom: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-title {
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--black);
+            margin-bottom: 0.5rem;
+        }
+
+        .step-desc {
+            font-size: 0.85rem;
+            color: var(--mid);
+            line-height: 1.7;
+        }
+
+        /* Contact */
+        .contact-section {
+            background: var(--black);
+            color: #fff;
+            padding: 5.5rem 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .contact-left .section-label {
+            color: rgba(255, 255, 255, 0.38);
+        }
+
+        .contact-left h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            font-weight: 400;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .contact-left p {
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.8;
+            max-width: 320px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .c-item .c-label {
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
+            margin-bottom: 0.3rem;
+        }
+
+        .c-item .c-val {
+            font-size: 0.95rem;
+            color: #fff;
+        }
+
+        .c-item a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .c-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 1.8rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            letter-spacing: 0.15em;
+            color: #fff;
+        }
+
+        .footer-copy {
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.28);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a,
+        .footer-links button {
+            font-size: 0.68rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.38);
+            text-decoration: none;
+            transition: color 0.2s;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Jost', sans-serif;
+        }
+
+        .footer-links a:hover,
+        .footer-links button:hover {
+            color: #fff;
+        }
+
+        /* ══════════════════════════════════
+   PAGE 2 — CEO / ABOUT
+══════════════════════════════════ */
+
+        /* CEO Hero Banner */
+        .hero-banner {
+            padding-top: 72px;
+            background: var(--soft);
+            border-bottom: 1px solid var(--light);
+            overflow: hidden;
+        }
+
+        .banner-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 5% 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: flex-end;
+            gap: 4rem;
+        }
+
+        .banner-text {
+            padding-bottom: 5rem;
+        }
+
+        .banner-eyebrow {
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--mid);
+            margin-bottom: 1rem;
+        }
+
+        .banner-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 5vw, 4.2rem);
+            font-weight: 400;
+            line-height: 1.1;
+            color: var(--black);
+            margin-bottom: 1.2rem;
+        }
+
+        .banner-text h1 em {
+            font-style: italic;
+            color: var(--mid);
+        }
+
+        .banner-text p {
+            font-size: 0.95rem;
+            color: var(--mid);
+            max-width: 380px;
+            line-height: 1.8;
+        }
+
+        .banner-photo {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .photo-frame {
+            width: 340px;
+            height: 420px;
+            background: var(--light);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(160deg, #ddd8d0 0%, #c8c3bb 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-tag {
+            position: absolute;
+            bottom: 1.2rem;
+            left: -1.2rem;
+            background: var(--black);
+            color: #fff;
+            padding: 0.7rem 1.4rem;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+        }
+
+        /* CEO Intro */
+        .intro-strip {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 6rem;
+            padding: 6rem 5%;
+            border-bottom: 1px solid var(--light);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .intro-label {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: var(--mid);
+            margin-bottom: 1rem;
+            position: sticky;
+            top: 6rem;
+        }
+
+        .intro-label strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: var(--black);
+            letter-spacing: 0.04em;
+            margin-top: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .intro-text p {
+            font-size: 1.05rem;
+            color: var(--black);
+            line-height: 1.85;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .intro-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .intro-text p strong {
+            font-weight: 500;
+        }
+
+        /* Pillars */
+        .pillars-section {
+            background: var(--white);
+            border-top: 1px solid var(--light);
+            border-bottom: 1px solid var(--light);
+            padding: 6rem 5%;
+        }
+
+        .pillars-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border: 1px solid var(--light);
+        }
+
+        .pillar {
+            padding: 2.5rem 2rem;
+            border-right: 1px solid var(--light);
+            position: relative;
+            transition: background 0.2s;
+        }
+
+        .pillar:last-child {
+            border-right: none;
+        }
+
+        .pillar:hover {
+            background: var(--bg);
+        }
+
+        .pillar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--black);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s;
+        }
+
+        .pillar:hover::after {
+            transform: scaleX(1);
+        }
+
+        .pillar-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--light);
+            font-weight: 400;
+            line-height: 1;
+            margin-bottom: 1.2rem;
+        }
+
+        .pillar-title {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--black);
+            margin-bottom: 0.6rem;
+        }
+
+        .pillar-desc {
+            font-size: 0.88rem;
+            color: var(--mid);
+            line-height: 1.75;
+        }
+
+        /* Timeline */
+        .timeline-section {
+            padding: 6rem 5%;
+            border-bottom: 1px solid var(--light);
+        }
+
+        .timeline-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            margin-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--light);
+            padding-left: 3rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 3rem;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.37rem;
+            top: 0.35rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 1px solid var(--black);
+        }
+
+        .t-year {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--mid);
+            margin-bottom: 0.4rem;
+        }
+
+        .t-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--black);
+            margin-bottom: 0.4rem;
+        }
+
+        .t-desc {
+            font-size: 0.88rem;
+            color: var(--mid);
+            line-height: 1.7;
+            max-width: 520px;
+        }
+
+        /* Quote */
+        .quote-section {
+            background: var(--black);
+            color: #fff;
+            padding: 7rem 5%;
+            text-align: center;
+        }
+
+        .quote-inner {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quote-mark {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            line-height: 0.6;
+            color: rgba(255, 255, 255, 0.12);
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 400;
+            font-style: italic;
+            line-height: 1.55;
+            color: #fff;
+            margin-bottom: 2rem;
+        }
+
+        .quote-attr {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* CEO CTA */
+        .ceo-cta {
+            padding: 6rem 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            border-top: 1px solid var(--light);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .ceo-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .ceo-cta p {
+            font-size: 0.92rem;
+            color: var(--mid);
+            line-height: 1.8;
+            max-width: 340px;
+        }
+
+        .ceo-cta-right {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .cta-item .ci-label {
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--mid);
+            margin-bottom: 0.3rem;
+        }
+
+        .cta-item .ci-val {
+            font-size: 0.95rem;
+            color: var(--black);
+        }
+
+        .cta-item a {
+            color: var(--black);
+            text-decoration: none;
+            border-bottom: 1px solid var(--light);
+            transition: border-color 0.2s;
+        }
+
+        .cta-item a:hover {
+            border-color: var(--black);
+        }
+
+        /* ══ REVEAL ANIMATION ══ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ══ RESPONSIVE ══ */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                min-height: 420px;
+                height: 420px;
+            }
+
+            .shirt-stage {
+                height: 420px;
+            }
+
+            .order-layout {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .colors-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .sizing-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .steps-grid::before {
+                display: none;
+            }
+
+            .contact-section {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                padding: 4rem 5%;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .banner-inner {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .banner-photo {
+                justify-content: flex-start;
+            }
+
+            .photo-frame {
+                width: 260px;
+                height: 320px;
+            }
+
+            .intro-strip {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 4rem 5%;
+            }
+
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pillar {
+                border-right: none;
+                border-bottom: 1px solid var(--light);
+            }
+
+            .pillar:last-child {
+                border-bottom: none;
+            }
+
+            .ceo-cta {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main-nav a:not(.nav-about):not(:last-child) {
+                font-size: 0.65rem;
+                margin-left: 1rem;
+            }
+
+            .hero-text {
+                padding: 3rem 4%;
+            }
+
+            section {
+                padding: 4rem 4%;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .swatch-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                padding: 1.5rem 4%;
+            }
+
+            .contact-section {
+                padding: 4rem 4%;
+            }
+
+            .drawer {
+                width: 100%;
+            }
+
+            .timeline {
+                padding-left: 1.8rem;
+            }
+
+            .timeline-item::before {
+                left: -2.17rem;
+            }
+
+            .ceo-cta {
+                padding: 4rem 4%;
+            }
+
+            .photo-frame {
+                width: 200px;
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- OVERLAY + CART DRAWER -->
+    <div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+    <div class="drawer" id="drawer">
+        <div class="drawer-header">
+            <div class="drawer-title">Your Order</div>
+            <button class="drawer-close" onclick="closeDrawer()">✕</button>
+        </div>
+        <div class="drawer-items" id="drawerItems">
+            <div class="drawer-empty">Your cart is empty.</div>
+        </div>
+        <div class="drawer-footer" id="drawerFooter" style="display:none;">
+            <div class="drawer-total"><span>Total</span><span id="drawerTotal">₱0</span></div>
+            <button class="drawer-checkout" onclick="sendToMessenger()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
+                    <path
+                        d="M12 2C6.477 2 2 6.145 2 11.243c0 2.879 1.396 5.452 3.584 7.139l.416 3.618 3.4-1.895c.907.252 1.868.39 2.859.39 5.523 0 9.741-4.145 9.741-9.252C22 6.145 17.523 2 12 2z" />
+                </svg>
+                Order via Messenger
+            </button>
+        </div>
+    </div>
+
+    <!-- ══ HEADER ══ -->
+    <header>
+        <button class="logo" onclick="showPage('shop')">FORMA</button>
+        <nav class="main-nav">
+            <button class="nav-link active" id="nav-shop" onclick="showPage('shop')">Shop</button>
+            <a href="#colors" onclick="showPage('shop')">Colors</a>
+            <a href="#sizing" onclick="showPage('shop')">Sizing</a>
+            <button class="nav-link nav-about" id="nav-about" onclick="showPage('about')">About</button>
+            <button class="cart-btn" onclick="openDrawer()">
+                Cart <span class="cart-count" id="cartCount" style="display:none">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ══════════════════════════
+     PAGE 1: SHOP
+══════════════════════════ -->
+    <div class="page active" id="page-shop">
+
+        <!-- HERO -->
+        <section class="hero" style="padding:0;">
+            <div class="hero-text">
+                <p class="eyebrow">Boxy Essentials — 2026</p>
+                <h1>Plain.<br>Clean.<br>Boxy.</h1>
+                <p class="desc">Premium plain-color boxy shirts for everyday wear. Simple silhouette, quality fabric,
+                    colors
+                    that go with everything.</p>
+                <div class="hero-price">₱550 <span>/ per piece &nbsp;·&nbsp; ₱1,500 for 3 pcs</span></div>
+                <div class="btn-row">
+                    <a href="#order" class="btn-dark">Order Now</a>
+                    <a href="#colors" class="btn-outline">See Colors</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <button class="slide-arrow prev" onclick="slideBy(-1)">&#8592;</button>
+                <button class="slide-arrow next" onclick="slideBy(1)">&#8594;</button>
+                <div class="shirt-stage" id="shirtStage">
+                    <div class="shirt-slide active" data-idx="0">
+                        <div class="slide-shirt"><svg width="200" height="240" viewBox="0 0 90 110" fill="none">
+                                <path d="M18 22L4 38l14 7v60h56V45l14-7-14-16-10 12s-6 8-14 8-14-8-14-8z"
+                                    fill="#1a1a1a" />
+                                <path d="M32 22s4 10 13 10 13-10 13-10" stroke="rgba(255,255,255,0.07)"
+                                    stroke-width="0.8" fill="none" />
+                            </svg></div>
+                        <div class="slide-info">
+                            <div class="slide-color-name">Black</div>
+                            <div class="slide-color-sub">Always in stock</div>
+                        </div>
+                    </div>
+                    <div class="shirt-slide" data-idx="1">
+                        <div class="slide-shirt"><svg width="200" height="240" viewBox="0 0 90 110" fill="none">
+                                <path d="M18 22L4 38l14 7v60h56V45l14-7-14-16-10 12s-6 8-14 8-14-8-14-8z" fill="#f5f3f0"
+                                    stroke="#d0cdc8" stroke-width="0.8" />
+                            </svg></div>
+                        <div class="slide-info">
+                            <div class="slide-color-name">White</div>
+                            <div class="slide-color-sub">Always in stock</div>
+                        </div>
+                    </div>
+                    <div class="shirt-slide" data-idx="2">
+                        <div class="slide-shirt"><svg width="200" height="240" viewBox="0 0 90 110" fill="none">
+                                <path d="M18 22L4 38l14 7v60h56V45l14-7-14-16-10 12s-6 8-14 8-14-8-14-8z"
+                                    fill="#c9b99a" />
+                            </svg></div>
+                        <div class="slide-info">
+                            <div class="slide-color-name">Beige</div>
+                            <div class="slide-color-sub">Always in stock</div>
+                        </div>
+                    </div>
+                    <div class="shirt-slide" data-idx="3">
+                        <div class="slide-shirt"><svg width="200" height="240" viewBox="0 0 90 110" fill="none">
+                                <path d="M18 22L4 38l14 7v60h56V45l14-7-14-16-10 12s-6 8-14 8-14-8-14-8z"
+                                    fill="#8a9e8c" />
+                            </svg></div>
+                        <div class="slide-info">
+                            <div class="slide-color-name">Sage</div>
+                            <div class="slide-color-sub">Available now</div>
+                        </div>
+                    </div>
+                    <div class="shirt-slide" data-idx="4">
+                        <div class="slide-shirt"><svg width="200" height="240" viewBox="0 0 90 110" fill="none">
+                                <path d="M18 22L4 38l14 7v60h56V45l14-7-14-16-10 12s-6 8-14 8-14-8-14-8z"
+                                    fill="#2c3e5c" />
+                            </svg></div>
+                        <div class="slide-info">
+                            <div class="slide-color-name">Navy</div>
+                            <div class="slide-color-sub">Available now</div>
+                        </div>
+                    </div>
+                    <div class="shirt-slide" data-idx="5">
+                        <div class="slide-shirt"><svg width="200" height="240" viewBox="0 0 90 110" fill="none">
+                                <path d="M18 22L4 38l14 7v60h56V45l14-7-14-16-10 12s-6 8-14 8-14-8-14-8z"
+                                    fill="#6b6560" />
+                            </svg></div>
+                        <div class="slide-info">
+                            <div class="slide-color-name">Ash</div>
+                            <div class="slide-color-sub">Available now</div>
+                        </div>
+                    </div>
+                    <div class="shirt-slide" data-idx="6">
+                        <div class="slide-shirt"><svg width="200" height="240" viewBox="0 0 90 110" fill="none">
+                                <path d="M18 22L4 38l14 7v60h56V45l14-7-14-16-10 12s-6 8-14 8-14-8-14-8z"
+                                    fill="#7a8a78" />
+                            </svg></div>
+                        <div class="slide-info">
+                            <div class="slide-color-name">Olive</div>
+                            <div class="slide-color-sub">Available now</div>
+                        </div>
+                    </div>
+                    <div class="shirt-slide" data-idx="7">
+                        <div class="slide-shirt"><svg width="200" height="240" viewBox="0 0 90 110" fill="none">
+                                <path d="M18 22L4 38l14 7v60h56V45l14-7-14-16-10 12s-6 8-14 8-14-8-14-8z"
+                                    fill="#c4a882" />
+                            </svg></div>
+                        <div class="slide-info">
+                            <div class="slide-color-name">Camel</div>
+                            <div class="slide-color-sub">Available now</div>
+                        </div>
+                    </div>
+                    <div class="shirt-slide" data-idx="8">
+                        <div class="slide-shirt"><svg width="200" height="240" viewBox="0 0 90 110" fill="none">
+                                <path d="M18 22L4 38l14 7v60h56V45l14-7-14-16-10 12s-6 8-14 8-14-8-14-8z"
+                                    fill="#c1b4c8" />
+                            </svg></div>
+                        <div class="slide-info">
+                            <div class="slide-color-name">Lavender</div>
+                            <div class="slide-color-sub">Available now</div>
+                        </div>
+                    </div>
+                    <div class="shirt-slide" data-idx="9">
+                        <div class="slide-shirt"><svg width="200" height="240" viewBox="0 0 90 110" fill="none">
+                                <path d="M18 22L4 38l14 7v60h56V45l14-7-14-16-10 12s-6 8-14 8-14-8-14-8z"
+                                    fill="#9aafa8" />
+                            </svg></div>
+                        <div class="slide-info">
+                            <div class="slide-color-name">Slate</div>
+                            <div class="slide-color-sub">Available now</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-dots" id="slideDots"></div>
+            </div>
+        </section>
+
+        <!-- ORDER -->
+        <section class="order-section" id="order">
+            <div class="section-label">Place Your Order</div>
+            <h2 class="section-title">Order a Shirt</h2>
+            <div style="height:2.5rem;"></div>
+            <div class="order-layout">
+                <div class="order-form-wrap">
+                    <div class="form-group">
+                        <label>Your Name *</label>
+                        <input type="text" id="custName" placeholder="Full name">
+                        <div class="err-msg" id="errName">Please enter your name.</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone / Viber *</label>
+                            <input type="tel" id="custPhone" placeholder="09XX XXX XXXX">
+                            <div class="err-msg" id="errPhone">Please enter your phone number.</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Facebook Name *</label>
+                            <input type="text" id="custFB" placeholder="Your FB name">
+                            <div class="err-msg" id="errFB">Please enter your Facebook name.</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Address *</label>
+                        <textarea id="custAddress" placeholder="House no., street, barangay, city"></textarea>
+                        <div class="err-msg" id="errAddress">Please enter your delivery address.</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Color *</label>
+                        <div class="color-picker-grid" id="colorPicker">
+                            <div class="color-opt" style="background:#1a1a1a;" title="Black" data-color="Black"
+                                onclick="selectColor(this)"></div>
+                            <div class="color-opt" style="background:#f5f3f0;border:1px solid #ccc;" title="White"
+                                data-color="White" onclick="selectColor(this)"></div>
+                            <div class="color-opt" style="background:#c9b99a;" title="Beige" data-color="Beige"
+                                onclick="selectColor(this)"></div>
+                            <div class="color-opt" style="background:#8a9e8c;" title="Sage" data-color="Sage"
+                                onclick="selectColor(this)"></div>
+                            <div class="color-opt" style="background:#2c3e5c;" title="Navy" data-color="Navy"
+                                onclick="selectColor(this)"></div>
+                            <div class="color-opt" style="background:#6b6560;" title="Ash" data-color="Ash"
+                                onclick="selectColor(this)"></div>
+                            <div class="color-opt" style="background:#7a8a78;" title="Olive" data-color="Olive"
+                                onclick="selectColor(this)"></div>
+                            <div class="color-opt" style="background:#c4a882;" title="Camel" data-color="Camel"
+                                onclick="selectColor(this)"></div>
+                            <div class="color-opt" style="background:#c1b4c8;" title="Lavender" data-color="Lavender"
+                                onclick="selectColor(this)"></div>
+                            <div class="color-opt" style="background:#9aafa8;" title="Slate" data-color="Slate"
+                                onclick="selectColor(this)"></div>
+                        </div>
+                        <div style="font-size:0.72rem;color:var(--mid);margin-top:0.5rem;" id="colorLabel">Hover to see
+                            color name.
+                            Click to select.</div>
+                        <div class="err-msg" id="errColor">Please select a color.</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Size *</label>
+                        <div class="size-picker">
+                            <div class="size-opt" data-size="XS" onclick="selectSize(this)">XS</div>
+                            <div class="size-opt" data-size="S" onclick="selectSize(this)">S</div>
+                            <div class="size-opt" data-size="M" onclick="selectSize(this)">M</div>
+                            <div class="size-opt" data-size="L" onclick="selectSize(this)">L</div>
+                            <div class="size-opt" data-size="XL" onclick="selectSize(this)">XL</div>
+                            <div class="size-opt" data-size="2XL" onclick="selectSize(this)">2XL</div>
+                        </div>
+                        <div class="err-msg" id="errSize">Please select a size.</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <div class="qty-control">
+                            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                            <div class="qty-val" id="qtyVal">1</div>
+                            <button class="qty-btn" onclick="changeQty(1)">+</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Special Note <span
+                                style="font-weight:300;text-transform:none;letter-spacing:0">(optional)</span></label>
+                        <textarea id="custNote" placeholder="Any special requests..."></textarea>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart()">+ Add to Cart</button>
+                </div>
+
+                <div class="order-summary-wrap">
+                    <div class="summary-box">
+                        <div class="summary-title">Order Summary</div>
+                        <div class="cart-items" id="cartItems">
+                            <div class="cart-empty">No items yet. Add a shirt to get started.</div>
+                        </div>
+                        <hr class="summary-divider">
+                        <div class="summary-row"><span>Subtotal</span><span id="subtotal">₱0</span></div>
+                        <div class="summary-row"><span>Shipping</span><span class="note">Calculated at checkout</span>
+                        </div>
+                        <div class="summary-row total"><span>Estimated Total</span><span id="totalPrice">₱0</span></div>
+                        <div style="font-size:0.72rem;color:var(--mid);margin-top:0.6rem;">Bundle deal: 3 pcs for ₱1,500
+                            (save ₱150)
+                        </div>
+                        <button class="checkout-btn" id="checkoutBtn" onclick="sendToMessenger()" disabled
+                            style="opacity:0.4;cursor:not-allowed;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                                <path
+                                    d="M12 2C6.477 2 2 6.145 2 11.243c0 2.879 1.396 5.452 3.584 7.139l.416 3.618 3.4-1.895c.907.252 1.868.39 2.859.39 5.523 0 9.741-4.145 9.741-9.252C22 6.145 17.523 2 12 2z" />
+                            </svg>
+                            Order via Messenger
+                        </button>
+                        <div style="font-size:0.7rem;color:var(--mid);text-align:center;margin-top:0.6rem;">Opens
+                            Facebook Messenger
+                            with your full order.</div>
+                    </div>
+                    <div style="background:var(--bg);border:1px solid var(--light);padding:1.5rem;margin-top:1rem;">
+                        <div
+                            style="font-size:0.68rem;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:1rem;">
+                            Payment via GCash</div>
+                        <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.5rem;">
+                            <div style="font-size:1.5rem;">📱</div>
+                            <div>
+                                <div
+                                    style="font-size:0.7rem;color:var(--mid);letter-spacing:0.1em;text-transform:uppercase;">
+                                    GCash
+                                    Number</div>
+                                <div style="font-size:1rem;font-weight:500;letter-spacing:0.05em;">0912 345 6789</div>
+                            </div>
+                        </div>
+                        <div style="font-size:0.7rem;color:var(--mid);">Account Name: <strong
+                                style="color:var(--black)">Forma
+                                Essentials</strong></div>
+                        <div style="font-size:0.72rem;color:var(--mid);margin-top:0.8rem;line-height:1.6;">Send payment
+                            proof via
+                            Messenger after ordering. Orders processed within 24 hours.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLORS -->
+        <section class="colors-section" id="colors">
+            <div class="colors-grid">
+                <div>
+                    <div class="section-label">Available Colors</div>
+                    <h2 class="section-title">10 Clean<br>Colorways</h2>
+                    <p style="font-size:0.9rem;color:var(--mid);line-height:1.8;max-width:300px;margin-top:1rem;">
+                        Curated tones
+                        that pair naturally with any outfit. Pre-washed reactive-dyed — colors stay rich wash after
+                        wash.</p>
+                </div>
+                <div class="swatch-grid">
+                    <div class="swatch-item">
+                        <div class="swatch-circle" style="background:#1a1a1a;"></div>
+                        <div class="swatch-name">Black</div>
+                    </div>
+                    <div class="swatch-item">
+                        <div class="swatch-circle" style="background:#f5f3f0;border:1px solid #ccc;"></div>
+                        <div class="swatch-name">White</div>
+                    </div>
+                    <div class="swatch-item">
+                        <div class="swatch-circle" style="background:#c9b99a;"></div>
+                        <div class="swatch-name">Beige</div>
+                    </div>
+                    <div class="swatch-item">
+                        <div class="swatch-circle" style="background:#8a9e8c;"></div>
+                        <div class="swatch-name">Sage</div>
+                    </div>
+                    <div class="swatch-item">
+                        <div class="swatch-circle" style="background:#2c3e5c;"></div>
+                        <div class="swatch-name">Navy</div>
+                    </div>
+                    <div class="swatch-item">
+                        <div class="swatch-circle" style="background:#6b6560;"></div>
+                        <div class="swatch-name">Ash</div>
+                    </div>
+                    <div class="swatch-item">
+                        <div class="swatch-circle" style="background:#7a8a78;"></div>
+                        <div class="swatch-name">Olive</div>
+                    </div>
+                    <div class="swatch-item">
+                        <div class="swatch-circle" style="background:#c4a882;"></div>
+                        <div class="swatch-name">Camel</div>
+                    </div>
+                    <div class="swatch-item">
+                        <div class="swatch-circle" style="background:#c1b4c8;"></div>
+                        <div class="swatch-name">Lavender</div>
+                    </div>
+                    <div class="swatch-item">
+                        <div class="swatch-circle" style="background:#9aafa8;"></div>
+                        <div class="swatch-name">Slate</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIZING -->
+        <section id="sizing">
+            <div class="sizing-layout">
+                <div>
+                    <div class="section-label">Sizing Guide</div>
+                    <h2 class="section-title">Find Your Fit</h2>
+                    <p class="sizing-note">All measurements in inches. Size down for a relaxed fit or stay true-to-size
+                        for an
+                        oversized look.</p>
+                </div>
+                <table class="size-table">
+                    <thead>
+                        <tr>
+                            <th>Size</th>
+                            <th>Chest</th>
+                            <th>Length</th>
+                            <th>Shoulder</th>
+                            <th>Sleeve</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>XS</td>
+                            <td>38"</td>
+                            <td>26"</td>
+                            <td>19"</td>
+                            <td>8"</td>
+                        </tr>
+                        <tr>
+                            <td>S</td>
+                            <td>40"</td>
+                            <td>27"</td>
+                            <td>20"</td>
+                            <td>8.5"</td>
+                        </tr>
+                        <tr>
+                            <td>M</td>
+                            <td>42"</td>
+                            <td>28"</td>
+                            <td>21"</td>
+                            <td>9"</td>
+                        </tr>
+                        <tr>
+                            <td>L</td>
+                            <td>44"</td>
+                            <td>29"</td>
+                            <td>22"</td>
+                            <td>9.5"</td>
+                        </tr>
+                        <tr>
+                            <td>XL</td>
+                            <td>46"</td>
+                            <td>30"</td>
+                            <td>23"</td>
+                            <td>10"</td>
+                        </tr>
+                        <tr>
+                            <td>2XL</td>
+                            <td>48"</td>
+                            <td>31"</td>
+                            <td>24"</td>
+                            <td>10.5"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- HOW TO ORDER -->
+        <section class="how-section">
+            <div class="section-label">How It Works</div>
+            <h2 class="section-title">Simple Process</h2>
+            <div class="steps-grid">
+                <div>
+                    <div class="step-num">1</div>
+                    <div class="step-title">Fill the Form</div>
+                    <p class="step-desc">Choose your color, size, and quantity. Fill in your name, address, and contact
+                        details.
+                    </p>
+                </div>
+                <div>
+                    <div class="step-num">2</div>
+                    <div class="step-title">Send via Messenger</div>
+                    <p class="step-desc">Click "Order via Messenger" — your complete order is pre-filled and sent
+                        directly to our
+                        inbox.</p>
+                </div>
+                <div>
+                    <div class="step-num">3</div>
+                    <div class="step-title">Pay via GCash</div>
+                    <p class="step-desc">Send payment to GCash <strong>0912 345 6789</strong> and attach your screenshot
+                        to the
+                        chat.</p>
+                </div>
+                <div>
+                    <div class="step-num">4</div>
+                    <div class="step-title">Receive Your Shirt</div>
+                    <p class="step-desc">We ship via J&T or LBC within 1–2 days. Local pick-up available in Zamboanga
+                        City.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact-section" id="contact">
+            <div class="contact-left">
+                <div class="section-label">Contact Us</div>
+                <h2>Questions?<br>We're here.</h2>
+                <p>Reach out anytime for bulk orders, custom sizing, or anything you need. We respond within a few
+                    hours.</p>
+                <a class="btn-messenger" href="https://m.me/FormaEssentials" target="_blank">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
+                        <path
+                            d="M12 2C6.477 2 2 6.145 2 11.243c0 2.879 1.396 5.452 3.584 7.139l.416 3.618 3.4-1.895c.907.252 1.868.39 2.859.39 5.523 0 9.741-4.145 9.741-9.252C22 6.145 17.523 2 12 2z" />
+                    </svg>
+                    Message on Messenger
+                </a>
+            </div>
+            <div class="contact-details">
+                <div class="c-item">
+                    <div class="c-label">Facebook</div>
+                    <div class="c-val"><a href="https://www.facebook.com/FormaEssentials"
+                            target="_blank">facebook.com/FormaEssentials</a></div>
+                </div>
+                <div class="c-item">
+                    <div class="c-label">Instagram</div>
+                    <div class="c-val"><a href="#">@forma.essentials</a></div>
+                </div>
+                <div class="c-item">
+                    <div class="c-label">Mobile / Viber</div>
+                    <div class="c-val">+63 912 345 6789</div>
+                </div>
+                <div class="c-item">
+                    <div class="c-label">GCash</div>
+                    <div class="c-val">0912 345 6789 — Forma Essentials</div>
+                </div>
+                <div class="c-item">
+                    <div class="c-label">Location</div>
+                    <div class="c-val">Zamboanga City, Philippines</div>
+                </div>
+                <div class="c-item">
+                    <div class="c-label">Hours</div>
+                    <div class="c-val">Mon – Sat · 9:00 AM – 7:00 PM</div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-logo">FORMA</div>
+            <div class="footer-copy">© 2026 Forma Essentials · Zamboanga City, PH</div>
+            <div class="footer-links">
+                <a href="https://www.facebook.com/FormaEssentials" target="_blank">Facebook</a>
+                <a href="#">Instagram</a>
+                <button onclick="showPage('about')">About</button>
+            </div>
+        </footer>
+
+    </div><!-- /page-shop -->
+
+
+    <!-- ══════════════════════════
+     PAGE 2: ABOUT / CEO
+══════════════════════════ -->
+    <div class="page" id="page-about">
+
+        <!-- CEO HERO -->
+        <div class="hero-banner">
+            <div class="banner-inner">
+                <div class="banner-text reveal">
+                    <p class="banner-eyebrow">Meet the Founder & CEO</p>
+                    <h1>Built with<br>purpose.<br><em>Worn with pride.</em></h1>
+                    <p>The mind and vision behind FORMA — a brand rooted in simplicity, quality, and the belief that
+                        what you wear
+                        tells your story before you speak.</p>
+                </div>
+                <div class="banner-photo reveal">
+                    <div class="photo-frame">
+                        <img src="https://i.ibb.co/rf3fdPm3/641671754-2694465974260723-4700400347262281896-n.jpg"
+                            alt="641671754-2694465974260723-4700400347262281896-n">
+                        <div class="photo-placeholder">
+                            <svg width="260" height="370" viewBox="0 0 260 370" fill="none">
+                                <path
+                                    d="M30 370 L30 240 C30 220 50 210 80 205 L130 195 L180 205 C210 210 230 220 230 240 L230 370 Z"
+                                    fill="#b8b3aa" />
+                                <rect x="112" y="155" width="36" height="50" rx="4" fill="#c9b99a" />
+                                <ellipse cx="130" cy="130" rx="52" ry="60" fill="#c9b99a" />
+                                <ellipse cx="130" cy="80" rx="52" ry="28" fill="#5a4a3a" />
+                                <rect x="78" y="78" width="16" height="40" rx="8" fill="#5a4a3a" />
+                                <rect x="166" y="78" width="16" height="40" rx="8" fill="#5a4a3a" />
+                                <ellipse cx="78" cy="132" rx="9" ry="12" fill="#c0ab93" />
+                                <ellipse cx="182" cy="132" rx="9" ry="12" fill="#c0ab93" />
+                                <ellipse cx="112" cy="128" rx="8" ry="9" fill="#fff" />
+                                <ellipse cx="148" cy="128" rx="8" ry="9" fill="#fff" />
+                                <circle cx="114" cy="129" r="5" fill="#3a2e24" />
+                                <circle cx="150" cy="129" r="5" fill="#3a2e24" />
+                                <path d="M103 116 Q112 111 121 116" stroke="#5a4a3a" stroke-width="2.5" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M139 116 Q148 111 157 116" stroke="#5a4a3a" stroke-width="2.5" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M126 138 Q130 148 134 138" stroke="#b09a82" stroke-width="1.5" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M116 152 Q130 162 144 152" stroke="#a08870" stroke-width="2" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M100 200 L130 215 L160 200" stroke="#a8a39c" stroke-width="1.5" fill="none" />
+                            </svg>
+                        </div>
+                        <div class="photo-tag">Founder & CEO</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTRO -->
+        <div class="intro-strip reveal">
+            <div class="intro-label-col">
+                <div class="intro-label">About<strong>Juan<br>dela Cruz</strong></div>
+            </div>
+            <div class="intro-text">
+                <p><strong>Juan dela Cruz</strong> founded FORMA in 2020 with one simple idea — that great clothing
+                    doesn't need
+                    to shout. Growing up in Zamboanga City, he watched people express themselves through what they wore,
+                    and knew
+                    early on that he wanted to create pieces that felt both personal and timeless.</p>
+                <p>Before launching FORMA, Juan spent years studying fashion and textiles, learning everything from
+                    fabric
+                    sourcing to production techniques. He was drawn to the idea of the boxy silhouette — a cut that
+                    works for
+                    everyone, sits effortlessly on any body, and carries a quiet confidence that flashier styles never
+                    could.</p>
+                <p>Today, FORMA is more than a shirt brand. It's a commitment to slowing down — to choosing quality over
+                    quantity, and to wearing something that actually means something. Every colorway is chosen
+                    deliberately. Every
+                    stitch is held to a standard. Juan oversees each collection personally, from the first fabric swatch
+                    to the
+                    final product.</p>
+                <p>When he's not working on the next drop, you'll find him at the local market, sketching ideas in a
+                    coffee
+                    shop, or talking to customers about what they love to wear. <strong>FORMA is built on those
+                        conversations.</strong></p>
+            </div>
+        </div>
+
+        <!-- PILLARS -->
+        <section class="pillars-section">
+            <div class="pillars-inner">
+                <div class="section-label reveal">What We Stand For</div>
+                <h2 class="section-title reveal">The Values<br>Behind the Brand</h2>
+                <div class="pillars-grid reveal">
+                    <div class="pillar">
+                        <div class="pillar-num">01</div>
+                        <div class="pillar-title">Simplicity First</div>
+                        <p class="pillar-desc">No logos. No prints. No noise. We believe the best garment is one that
+                            disappears
+                            into your life and just works — every single day.</p>
+                    </div>
+                    <div class="pillar">
+                        <div class="pillar-num">02</div>
+                        <div class="pillar-title">Quality Over Volume</div>
+                        <p class="pillar-desc">We'd rather make fewer things well than flood the market with mediocrity.
+                            Every piece
+                            is made to last and loved for years, not seasons.</p>
+                    </div>
+                    <div class="pillar">
+                        <div class="pillar-num">03</div>
+                        <div class="pillar-title">Community Rooted</div>
+                        <p class="pillar-desc">FORMA was born in Zamboanga City and stays true to its roots. We source
+                            locally where
+                            possible and grow alongside the people who wear us.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIMELINE -->
+        <section class="timeline-section">
+            <div class="timeline-inner">
+                <div class="section-label reveal">The Journey</div>
+                <h2 class="section-title reveal">From Idea<br>to Brand</h2>
+                <div class="timeline reveal">
+                    <div class="timeline-item">
+                        <div class="t-year">2018</div>
+                        <div class="t-title">The Idea Begins</div>
+                        <p class="t-desc">Juan starts sketching shirt silhouettes in his notebook — frustrated with the
+                            lack of
+                            quality basics available locally in Zamboanga City.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="t-year">2019</div>
+                        <div class="t-title">First Samples</div>
+                        <p class="t-desc">After months of fabric research and factory visits, the first 20 sample boxy
+                            tees are
+                            produced. Friends and family wear them — feedback is overwhelmingly positive.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="t-year">2020</div>
+                        <div class="t-title">FORMA Launches</div>
+                        <p class="t-desc">The brand officially launches with 5 colors and a small online presence. The
+                            first batch
+                            sells out in two weeks.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="t-year">2022</div>
+                        <div class="t-title">Expanding the Palette</div>
+                        <p class="t-desc">The collection grows to 10 colorways based on customer feedback. FORMA begins
+                            shipping
+                            nationwide across the Philippines.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="t-year">2026</div>
+                        <div class="t-title">Still Growing</div>
+                        <p class="t-desc">Over 500 shirts delivered, a loyal community of customers, and a clear vision
+                            for what
+                            comes next — without ever compromising on what made FORMA worth wearing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUOTE -->
+        <section class="quote-section">
+            <div class="quote-inner reveal">
+                <span class="quote-mark">"</span>
+                <p class="quote-text">I didn't want to make a trend. I wanted to make something you'd still reach for
+                    five years
+                    from now — something that fits your life, not just the moment.</p>
+                <div class="quote-attr">— Juan dela Cruz, Founder & CEO of FORMA</div>
+            </div>
+        </section>
+
+        <!-- CEO CONTACT CTA -->
+        <div class="ceo-cta reveal">
+            <div>
+                <div class="section-label">Get in Touch</div>
+                <h2>Want to connect<br>with the founder?</h2>
+                <p>Whether it's a bulk order inquiry, a collaboration idea, or just a question about the brand — Juan
+                    reads
+                    every message personally.</p>
+            </div>
+            <div class="ceo-cta-right">
+                <div class="cta-item">
+                    <div class="ci-label">Facebook</div>
+                    <div class="ci-val"><a href="#">facebook.com/FormaEssentials</a></div>
+                </div>
+                <div class="cta-item">
+                    <div class="ci-label">Instagram</div>
+                    <div class="ci-val"><a href="#">@forma.essentials</a></div>
+                </div>
+                <div class="cta-item">
+                    <div class="ci-label">Mobile</div>
+                    <div class="ci-val">+63 912 345 6789</div>
+                </div>
+                <div class="cta-item">
+                    <div class="ci-label">Location</div>
+                    <div class="ci-val">Zamboanga City, Philippines</div>
+                </div>
+                <a href="https://m.me/FormaEssentials" target="_blank" class="btn-dark"
+                    style="margin-top:0.5rem;">Message on
+                    Messenger</a>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-logo">FORMA</div>
+            <div class="footer-copy">© 2026 Forma Essentials · Zamboanga City, PH</div>
+            <div class="footer-links">
+                <button onclick="showPage('shop')">Shop</button>
+                <a href="#">Instagram</a>
+                <a href="https://www.facebook.com/FormaEssentials" target="_blank">Facebook</a>
+            </div>
+        </footer>
+
+    </div><!-- /page-about -->
+
+
+    <script>
+        // ══ PAGE SWITCHER ══
+        function showPage(page) {
+            document.getElementById('page-shop').classList.toggle('active', page === 'shop');
+            document.getElementById('page-about').classList.toggle('active', page === 'about');
+            document.getElementById('nav-shop').classList.toggle('active', page === 'shop');
+            document.getElementById('nav-about').classList.toggle('active', page === 'about');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (page === 'about') {
+                // Trigger reveal animations
+                setTimeout(() => {
+                    document.querySelectorAll('#page-about .reveal').forEach(el => revealObserver.observe(el));
+                }, 100);
+            }
+        }
+
+        // ══ REVEAL OBSERVER ══
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('#page-about .reveal').forEach(el => revealObserver.observe(el));
+
+        // ══ SHIRT SLIDESHOW ══
+        const slides = document.querySelectorAll('.shirt-slide');
+        const dotsContainer = document.getElementById('slideDots');
+        const heroVisual = document.querySelector('.hero-visual');
+        const TOTAL = slides.length;
+        let currentSlide = 0, autoTimer = null;
+
+        const bgColors = ['#e8e4de', '#f0ede8', '#ede8e0', '#e4ece4', '#dde3ec', '#e5e3e1', '#e3e8e3', '#ece6dc', '#ebe7f0', '#e3eae8'];
+
+        slides.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.onclick = () => goTo(i);
+            dotsContainer.appendChild(dot);
+        });
+
+        function goTo(idx) {
+            const prev = currentSlide;
+            currentSlide = (idx + TOTAL) % TOTAL;
+            slides[prev].classList.remove('active');
+            slides[prev].classList.add('exit');
+            setTimeout(() => slides[prev].classList.remove('exit'), 700);
+            slides[currentSlide].classList.add('active');
+            document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+            heroVisual.style.transition = 'background-color 0.6s ease';
+            heroVisual.style.backgroundColor = bgColors[currentSlide];
+            resetAuto();
+        }
+
+        function slideBy(dir) { goTo(currentSlide + dir); }
+        function resetAuto() { clearInterval(autoTimer); autoTimer = setInterval(() => goTo(currentSlide + 1), 3000); }
+
+        heroVisual.style.backgroundColor = bgColors[0];
+        resetAuto();
+
+        const stage = document.getElementById('shirtStage');
+        let touchStartX = 0;
+        stage.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+        stage.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - touchStartX; if (Math.abs(dx) > 40) slideBy(dx < 0 ? 1 : -1); });
+
+        // ══ CART & ORDER ══
+        const PRICE = 550, BUNDLE_PRICE = 1500, BUNDLE_QTY = 3;
+        const MESSENGER_PAGE = 'FormaEssentials';
+        const colorHex = { Black: '#1a1a1a', White: '#f5f3f0', Beige: '#c9b99a', Sage: '#8a9e8c', Navy: '#2c3e5c', Ash: '#6b6560', Olive: '#7a8a78', Camel: '#c4a882', Lavender: '#c1b4c8', Slate: '#9aafa8' };
+        let cart = [], selectedColor = null, selectedSize = null, qty = 1;
+
+        function selectColor(el) {
+            document.querySelectorAll('.color-opt').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedColor = el.dataset.color;
+            document.getElementById('colorLabel').textContent = 'Selected: ' + selectedColor;
+            document.getElementById('errColor').classList.remove('show');
+        }
+
+        function selectSize(el) {
+            document.querySelectorAll('.size-opt').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedSize = el.dataset.size;
+            document.getElementById('errSize').classList.remove('show');
+        }
+
+        function changeQty(dir) { qty = Math.max(1, qty + dir); document.getElementById('qtyVal').textContent = qty; }
+
+        function validate() {
+            let ok = true;
+            const fields = [['custName', 'errName'], ['custPhone', 'errPhone'], ['custFB', 'errFB'], ['custAddress', 'errAddress']];
+            fields.forEach(([id, err]) => {
+                if (!document.getElementById(id).value.trim()) { document.getElementById(err).classList.add('show'); ok = false; }
+                else { document.getElementById(err).classList.remove('show'); }
+            });
+            if (!selectedColor) { document.getElementById('errColor').classList.add('show'); ok = false; }
+            else document.getElementById('errColor').classList.remove('show');
+            if (!selectedSize) { document.getElementById('errSize').classList.add('show'); ok = false; }
+            else document.getElementById('errSize').classList.remove('show');
+            return ok;
+        }
+
+        function computeTotal(items) {
+            const tq = items.reduce((s, i) => s + i.qty, 0);
+            return Math.floor(tq / BUNDLE_QTY) * BUNDLE_PRICE + (tq % BUNDLE_QTY) * PRICE;
+        }
+
+        function addToCart() {
+            if (!validate()) return;
+            window._customer = {
+                name: document.getElementById('custName').value.trim(),
+                phone: document.getElementById('custPhone').value.trim(),
+                fb: document.getElementById('custFB').value.trim(),
+                addr: document.getElementById('custAddress').value.trim(),
+                note: document.getElementById('custNote').value.trim()
+            };
+            const existing = cart.find(i => i.color === selectedColor && i.size === selectedSize);
+            if (existing) existing.qty += qty;
+            else cart.push({ id: Date.now(), color: selectedColor, size: selectedSize, qty, hex: colorHex[selectedColor] });
+            renderCart();
+            showToast(`✓ ${qty}× ${selectedColor} (${selectedSize}) added to cart`);
+            document.querySelectorAll('.color-opt').forEach(o => o.classList.remove('selected'));
+            document.querySelectorAll('.size-opt').forEach(o => o.classList.remove('selected'));
+            document.getElementById('colorLabel').textContent = 'Hover to see color name. Click to select.';
+            selectedColor = null; selectedSize = null; qty = 1;
+            document.getElementById('qtyVal').textContent = '1';
+        }
+
+        function removeFromCart(id) { cart = cart.filter(i => i.id !== id); renderCart(); }
+
+        function renderCart() {
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+            const total = computeTotal(cart);
+            const countEl = document.getElementById('cartCount');
+            countEl.textContent = totalQty;
+            countEl.style.display = totalQty > 0 ? 'flex' : 'none';
+            document.getElementById('subtotal').textContent = '₱' + total.toLocaleString();
+            document.getElementById('totalPrice').textContent = '₱' + total.toLocaleString();
+            const btn = document.getElementById('checkoutBtn');
+            const canCheckout = cart.length > 0 && window._customer;
+            btn.disabled = !canCheckout;
+            btn.style.opacity = canCheckout ? '1' : '0.4';
+            btn.style.cursor = canCheckout ? 'pointer' : 'not-allowed';
+            const container = document.getElementById('cartItems');
+            if (cart.length === 0) { container.innerHTML = '<div class="cart-empty">No items yet. Add a shirt to get started.</div>'; renderDrawer(); return; }
+            container.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="ci-info"><div class="ci-swatch" style="background:${item.hex};border:1px solid rgba(0,0,0,0.08);"></div><div class="ci-text"><div>${item.color} — ${item.size}</div><div class="ci-sub">Qty: ${item.qty}</div></div></div>
+      <div class="ci-right"><div class="ci-price">₱${(item.qty * PRICE).toLocaleString()}</div><button class="ci-remove" onclick="removeFromCart(${item.id})">✕</button></div>
+    </div>`).join('');
+            renderDrawer();
+        }
+
+        function renderDrawer() {
+            const el = document.getElementById('drawerItems');
+            const footer = document.getElementById('drawerFooter');
+            const total = computeTotal(cart);
+            document.getElementById('drawerTotal').textContent = '₱' + total.toLocaleString();
+            if (cart.length === 0) { el.innerHTML = '<div class="drawer-empty">Your cart is empty.</div>'; footer.style.display = 'none'; return; }
+            footer.style.display = 'block';
+            el.innerHTML = cart.map(item => `
+    <div class="drawer-item">
+      <div class="di-swatch" style="background:${item.hex};"></div>
+      <div class="di-info"><div class="di-name">${item.color} Boxy Tee</div><div class="di-sub">Size: ${item.size} · Qty: ${item.qty}</div></div>
+      <div class="di-right"><div class="di-price">₱${(item.qty * PRICE).toLocaleString()}</div><button class="di-rm" onclick="removeFromCart(${item.id})">Remove</button></div>
+    </div>`).join('');
+        }
+
+        function openDrawer() { document.getElementById('drawer').classList.add('open'); document.getElementById('overlay').classList.add('open'); document.body.style.overflow = 'hidden'; }
+        function closeDrawer() { document.getElementById('drawer').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); document.body.style.overflow = ''; }
+
+        function sendToMessenger() {
+            if (cart.length === 0) { showToast('⚠ Your cart is empty.'); return; }
+            const c = window._customer || {};
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+            const total = computeTotal(cart);
+            const bundleNote = totalQty >= BUNDLE_QTY ? `🎉 Bundle deal applied!` : `Tip: Order ${BUNDLE_QTY - totalQty} more for the ₱1,500 bundle deal!`;
+            const itemLines = cart.map(i => `  • ${i.color} / ${i.size} × ${i.qty} = ₱${(i.qty * PRICE).toLocaleString()}`).join('\n');
+            const msg = `Hi FORMA! 👋 I'd like to place an order:\n\n━━━━━━━━━━━━━━━━\n🛍 ORDER DETAILS\n━━━━━━━━━━━━━━━━\n${itemLines}\n\nTotal Qty: ${totalQty} pcs\nEstimated Total: ₱${total.toLocaleString()}\n${bundleNote}\n\n━━━━━━━━━━━━━━━━\n📋 CUSTOMER INFO\n━━━━━━━━━━━━━━━━\nName: ${c.name || '—'}\nPhone/Viber: ${c.phone || '—'}\nFacebook: ${c.fb || '—'}\nAddress: ${c.addr || '—'}${c.note ? '\nNote: ' + c.note : ''}\n\n━━━━━━━━━━━━━━━━\n💸 PAYMENT\n━━━━━━━━━━━━━━━━\nI will send payment via GCash.\n\nThank you! 🙏`;
+            window.open(`https://m.me/${MESSENGER_PAGE}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg; t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2800);
+        }
+    </script>
+</body>
+
+</html>
